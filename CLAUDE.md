@@ -56,3 +56,18 @@ covins/
 - **Map checkout**: always use `MapManager::CheckoutMapOrWait()` / `ReturnMap()`
 - **Keyframe culling disabled** in ORB-SLAM3 to ensure complete KF sequence to backend
 - **Agent IDs**: assigned by server on connect; used in all (id, client_id) pairs
+
+## Architecture Documentation
+
+A comprehensive architecture document covering all submodules, algorithms, data flows,
+and design decisions is available at:
+
+**[docs/architecture.md](docs/architecture.md)**
+
+Key sections:
+- Section 2: Module descriptions (covins_comm, orb_slam3, covins_frontend, covins_backend)
+- Section 3: End-to-end data flow (ORB-SLAM3 path vs. COVINS-G generic path)
+- Section 4: Algorithm reference table
+- Section 5: Configuration file guide
+- Section 6: COVINS vs COVINS-G comparison
+- Section 7: Notable design decisions

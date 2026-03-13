@@ -9,6 +9,7 @@ With the COVINS-G release, we make the server back-end flexible enabling compati
  We provide guidance and examples how to run COVINS and COVINS-G on the [EuRoC dataset](https://projects.asl.ethz.ch/datasets/doku.php?id=kmavvisualinertialdatasets), as well as information beyond basic deployment, for example how the COVINS back-end can be deployed on a remote cloud computing instance. Instructions on running COVINS-G with different cameras such as Intel Realsense D455 and T265 Tracking camera, as well as different frontends like VINS-Fusion, ORB-SLAM3 and SVO-pro are also provided.
 
 ## Index
+  - [0 System Architecture](#0-system-architecture)
   - [1 Related Publications](#1-related-publications)
   - [2 License](#2-license)
   - [3 Basic Setup](#3-basic-setup)
@@ -46,6 +47,22 @@ With the COVINS-G release, we make the server back-end flexible enabling compati
     - [Interfacing a Custom VIO System with COVINS](#interfacing-a-custom-vio-system-with-covins)
     - [Map Re-Use Onboard the Agent (Only for COVINS)](#map-re-use-onboard-the-agent-only-for-covins)
   - [7 Limitations and Known Issues](#7-limitations-and-known-issues)
+
+<a name="0-system-architecture"></a>
+## 0 System Architecture
+
+For a detailed description of the COVINS / COVINS-G system architecture — including
+submodule responsibilities, VI-SLAM pipeline, communication protocol, place recognition,
+map merging, and optimization — see:
+
+**[docs/architecture.md](docs/architecture.md)**
+
+Key topics covered:
+- `covins_comm`: TCP protocol, `MsgKeyframe` / `MsgLandmark` message format
+- `orb_slam3`: Tracking → LocalMapping → Communicator pipeline; all COVINS-specific modifications (`COVINS_MOD`)
+- `covins_frontend`: Generic VIO wrapper; feature extraction; supported cameras (T265, D455, VINS-Fusion, SVO, OpenVINS)
+- `covins_backend`: MapManager checkout/return semantics; BoW → SE3 → loop correction/merge pipeline; Ceres PGO and GBA
+- End-to-end data flow comparison: COVINS (ORB-SLAM3) vs. COVINS-G (generic frontend)
 
 <a name="related_publications"></a>
 ## 1 Related Publications
